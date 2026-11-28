@@ -1063,6 +1063,15 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 @keyframes bshine{0%,70%{left:-60%}100%{left:130%}}
 .wk .wd i.on{box-shadow:0 3px 0 #D99A00,inset 0 2px 0 rgba(255,255,255,.6)}
 @media (prefers-reduced-motion:reduce){.bdg span.on::after{animation:none;display:none}}
+/* v1.25.53 主題3 我的島 UI：①盲盒機率文字 keep-all＋每組（如「稀有 28%」）包 span.oddt 不拆行（renderBox 模板），不在字中間斷行；②≤360px 盲盒列抽卡鈕換到下一行滿版；③盲盒說明用小圓角分段底（.bm small 左側細線）；④背包空狀態圖示輕浮動；⑤商店商品卡價格膠囊 .icard small .cn 加底影；⑥prefers-reduced-motion 全關 */
+.bx .oddt{white-space:nowrap;display:inline-block;margin-right:6px}
+.bx .bm small{word-break:keep-all;line-break:strict;text-wrap:balance}
+.bx .bm small{border-left:3px solid var(--line);padding-left:8px}
+@media (max-width:360px){.bx{flex-wrap:wrap}.bx .bm{flex:1 1 0;min-width:0}.bx .btn{flex:1 1 100%;min-height:52px;margin-top:2px}}
+.bagempty .sv{animation:bgfl 3s ease-in-out infinite}
+@keyframes bgfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.icard small .cn{box-shadow:0 2px 0 rgba(150,80,190,.14)}
+@media (prefers-reduced-motion:reduce){.bagempty .sv{animation:none}}
 </style>
 
 <div class="wrap" id="app">
@@ -1092,7 +1101,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="fbrow" style="justify-content:center"><button class="btn alt" id="wAdd">＋ 新增小朋友</button></div>
     <div class="panel" id="wRest"><button class="btn alt sm" id="wRestBtn"><i data-i="link"></i>有舊紀錄？用存檔碼找回</button>
       <div id="wRestBox" hidden><p class="muted">存檔碼要完整：開頭是 ZZ2: 或 ZZ1:，結尾是 |END|。</p><textarea class="ta" id="wRestT" placeholder="把存檔碼貼在這裡" aria-label="存檔碼"></textarea><div class="fbrow"><button class="btn sm" id="wRestGo">找回進度</button></div><div class="hint" id="wRestM"></div></div></div>
-    <p class="ver">說說島 v1.25.52</p>
+    <p class="ver">說說島 v1.25.53</p>
   </section>
 
   <section id="v-mii" class="wrap" hidden>
@@ -1122,7 +1131,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="wk" id="wkc"></div>
     <div class="row2"><button class="btn alt sm" id="toDeck"><i data-i="book"></i><span>我的詞卡冊</span></button><button class="btn alt sm" id="toParent"><i data-i="gear"></i><span>家長區</span></button></div>
     <button class="btn alt sm" id="toSave" style="width:100%"><span>💾 存檔碼（備份／找回）</span></button>
-    <p class="ver">說說島 v1.25.52</p>
+    <p class="ver">說說島 v1.25.53</p>
   </section>
 
   <!-- 選擇題 -->
@@ -1287,7 +1296,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">好友團</h2></div>
     <button class="islbtn" id="toIslG"><i data-i="island"></i><span>我的島</span></button>
     <div id="grpBody"></div>
-    <p class="ver">說說島 v1.25.52</p>
+    <p class="ver">說說島 v1.25.53</p>
   </section>
   <section id="v-parent" class="wrap" hidden>
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">家長區</h2></div>
@@ -1343,7 +1352,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
       <p class="muted">資料只存在這支手機（這個瀏覽器）裡，每位小朋友各一份，不會互相影響。換手機或清除瀏覽器資料就會不見。</p></div>
   
     </div>
-    <p class="ver">說說島 v1.25.52</p>
+    <p class="ver">說說島 v1.25.53</p>
   </section>
 </div>
 
@@ -3923,7 +3932,7 @@ function sheetBox(){
   const I=ISL();
   $('#islSheet').hidden=false;
   const row=k=>{const b=BOXES[k],free=k==='n'&&I.free>0,ok=free||coin()>=b.cost;
-    return`<div class="bx ${k}"><div class="be">${ic(b.gi)}</div><div class="bm"><b>${b.n}</b><small>${b.txt}</small></div><button class="btn" data-draw="${k}" ${ok?'':'disabled'}>${free?'免費抽 ×'+I.free:cn(b.cost)+'<span>抽</span>'}</button></div>`};
+    return`<div class="bx ${k}"><div class="be">${ic(b.gi)}</div><div class="bm"><b>${b.n}</b><small>${b.txt.split('　').map(t=>`<span class="oddt">${t}</span>`).join(' ')}</small></div><button class="btn" data-draw="${k}" ${ok?'':'disabled'}>${free?'免費抽 ×'+I.free:cn(b.cost)+'<span>抽</span>'}</button></div>`};
   $('#islSheet').innerHTML=shHead('gift','盲盒')+`<div class="boxes">${row('n')}${row('l')}${row('c')}</div>
   <p class="muted">你有 ${cn(coin())}　普通與幸運盲盒每抽 10 次，一定出「超稀有」以上；角色盲盒每抽 8 次保底。抽到重複的角色，會變成 12 島幣。每天完成「今日任務」送 1 個免費普通盲盒。島幣只能靠玩遊戲賺，不能用錢買。</p>`;
 }
