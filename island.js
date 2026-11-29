@@ -433,10 +433,28 @@ B.sp_sulfurcloud=()=>{const g=new T.Group();
  g.userData.anim=t=>{cl.position.y=.62+Math.sin(t*1.3)*.06;cl.position.x=Math.sin(t*.7)*.05;const s=1+Math.sin(t*1.8)*.05;cl.scale.set(s,2-s,s);cl.rotation.y=Math.sin(t*.8)*.25;ms.forEach((m,i)=>{m.emissiveIntensity=.45+Math.max(0,Math.sin(t*2+i*.9))*.35});
   wg.children.forEach((d,i)=>{const p=((t*.22+i*.17)%1),a=i*1.047+t*.35;d.position.set(Math.cos(a)*(.2+p*.22),.78+p*.55,Math.sin(a)*(.2+p*.22));d.scale.setScalar(.5+p*1.1);wp[i].opacity=.32*(1-p)});
   sg.children.forEach((d,i)=>{const a=t*1.1+i*1.571;d.position.set(Math.cos(a)*.44,.55+Math.sin(t*2+i*1.7)*.1,Math.sin(a)*.44);d.rotation.set(t*2,t*3,0)});sp.forEach((m,i)=>{m.emissiveIntensity=.7+Math.max(0,Math.sin(t*3+i*1.5))*1.0});ring.material.opacity=.15+Math.sin(t*2)*.05};return g};
+B.sp_marsrover=()=>{const g=new T.Group();
+ g.add(cyl(.36,.4,.05,'#8A3B22',0,.025,0,14));
+ const rk=new T.Group(),rm=(c,r)=>new T.MeshStandardMaterial({color:c,roughness:r,flatShading:true});
+ rk.add(ico(.13,rm('#C4502D',.9),-.04,.1,-.03,1),ico(.11,rm('#D96A3E',.85),.12,.08,.04,0),ico(.09,rm('#A8401F',.9),-.2,.06,.08,0),ico(.07,rm('#E08458',.8),.04,.05,.14,0));
+ const rv=new T.Group(),wh=[];
+ rv.add(rbox(.2,.06,.13,'#F2F2F2',0,.1,0,.02),box(.22,.015,.14,'#E5484D',0,.135,0),box(.1,.012,.1,'#3B5B8C',-.02,.148,0));
+ const mast=cyl(.01,.01,.12,'#9A9AA8',.07,.2,0,5);rv.add(mast,box(.05,.035,.04,'#F2F2F2',.07,.27,0),sph(.012,'#3B2A5A',.1,.27,0));
+ const dish=cyl(.04,.01,.015,'#FFFFFF',-.08,.19,.03,10);dish.rotation.z=.5;rv.add(dish);
+ const bm=EM('#6FFFB0',1);rv.add(sph(.012,bm,-.09,.16,-.04));
+ [[-.09,.06],[.09,.06],[-.09,-.06],[.09,-.06],[0,.07],[0,-.07]].forEach(p=>{const w=cyl(.035,.035,.03,'#3B2A5A',p[0],.04,p[1],10);w.rotation.x=Math.PI/2;rv.add(w);wh.push(w)});
+ rv.scale.setScalar(1.4);g.add(rk,rv);
+ const dust=[],dg=new T.Group();for(let i=0;i<5;i++){const m=new T.MeshBasicMaterial({color:'#E8A07A',transparent:true,opacity:.3,depthWrite:false});const d=new T.Mesh(new T.SphereGeometry(.03,6,5),m);d.castShadow=false;dust.push(m);dg.add(d)}g.add(dg);
+ const gm=EM('#FF9A6A',.9),gl=ico(.03,gm,0,0,0,0);g.add(gl);
+ const ring=new T.Mesh(new T.CylinderGeometry(.4,.4,.01,18),new T.MeshBasicMaterial({color:'#FF9A6A',transparent:true,opacity:.18,depthWrite:false}));ring.position.y=.012;ring.castShadow=false;g.add(ring);
+ g.userData.anim=t=>{const a=t*.45,R=.3;rv.position.set(Math.cos(a)*R,Math.sin(t*6)*.003,Math.sin(a)*R);rv.rotation.y=-a-Math.PI/2+Math.PI*.0;rv.rotation.z=Math.sin(t*5)*.03;wh.forEach(w=>{w.rotation.y=t*5});mast.rotation.y=t*1.2;dish.rotation.y=Math.sin(t*.9)*.6;bm.emissiveIntensity=.5+Math.max(0,Math.sin(t*4))*1.2;
+  dg.children.forEach((d,i)=>{const p=((t*.5+i*.2)%1),b=a-p*.35;d.position.set(Math.cos(b)*R,.05+p*.15,Math.sin(b)*R);d.scale.setScalar(.5+p*1.3);dust[i].opacity=.3*(1-p)});
+  gl.position.set(-.06+Math.cos(t*1.5)*.3,.45+Math.sin(t*2)*.06,Math.sin(t*1.5)*.3);gl.rotation.set(t*2,t*3,0);gm.emissiveIntensity=.7+Math.max(0,Math.sin(t*3))*1.0;ring.material.opacity=.15+Math.sin(t*2)*.05};return g};
 CAT.push({id:'fac_airport',n:'機場',c:'交通',p:0,e:'✈️',s:2,np:1},{id:'fac_pier',n:'郵輪碼頭',c:'交通',p:0,e:'🚢',np:1},{id:'fac_rocket',n:'火箭發射台',c:'交通',p:0,e:'🚀',np:1},
  {id:'sp_crystal',n:'紫水晶',c:'神祕',p:0,r:2,e:'💎',np:1},{id:'sp_meteor',n:'隕石',c:'神祕',p:0,r:2,e:'☄️',np:1},{id:'sp_glowtree',n:'發光樹',c:'神祕',p:0,r:2,e:'🌳',np:1},
  {id:'sp_moon',n:'小月亮',c:'神祕',p:0,r:3,e:'🌙',np:1},{id:'sp_ufo',n:'飛碟',c:'神祕',p:0,r:3,e:'🛸',np:1},{id:'sp_alien',n:'外星朋友',c:'神祕',p:0,r:3,e:'👽',np:1,ch:1},
- {id:'sp_moonrabbit',n:'月兔',c:'神祕',p:0,r:3,e:'🐇',np:1},{id:'sp_ironcore',n:'鐵核礦石',c:'神祕',p:0,r:3,e:'🪨',np:1},{id:'sp_sulfurcloud',n:'硫磺雲',c:'神祕',p:0,r:3,e:'☁️',np:1});
+ {id:'sp_moonrabbit',n:'月兔',c:'神祕',p:0,r:3,e:'🐇',np:1},{id:'sp_ironcore',n:'鐵核礦石',c:'神祕',p:0,r:3,e:'🪨',np:1},{id:'sp_sulfurcloud',n:'硫磺雲',c:'神祕',p:0,r:3,e:'☁️',np:1},
+ {id:'sp_marsrover',n:'火星漫遊車',c:'神祕',p:0,r:3,e:'🔴',np:1});
 
 /* ---------- v1.11 捏臉角色「我」（造型讀 window.__MII）---------- */
 /* 捏臉的臉（眼、眉、嘴、腮紅、臉飾）：index.html 把 SVG 字串放在 window.__MII_FACE，這裡轉成貼圖，貼在小人頭前面（圓柱弧面，跟著身體轉） */
