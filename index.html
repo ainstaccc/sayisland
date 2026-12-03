@@ -1103,6 +1103,17 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 #qlisten:active,#sjlisten:active,#tprompt:active,#bsay2:active,#zq:active{transform:translateY(3px)}
 #qlisten:focus-visible,#sjlisten:focus-visible,#tprompt:focus-visible,#bsay:focus-visible,#zq:focus-visible{outline:4px solid #7A4DFF;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#qlisten,#sjlisten,#tprompt,#bsay2,#qsay,#zsay,#sjsay{transition:none}}
+/* v1.25.59 主題2 結果頁／徽章／週挑戰：①徽章彈窗階級列「✓」文字改內嵌 SVG（ic('check')）②結果頁星星托盤後方加柔光放射（純 CSS）③「新徽章」獎勵列加金色描邊④徽章彈窗大徽章加金色光環⑤週挑戰每天格加 title（今天、已完成）⑥今天格字重加粗⑦徽章彈窗「下一階」進度條底色改固定色（深色模式原本是近黑底）；reduced-motion 關閉動態 */
+.bdr em{display:inline-flex;align-items:center;justify-content:center;min-width:24px}
+.bdr em .sv{width:22px;height:22px}
+.res .stars{position:relative;isolation:isolate}
+.res .stars::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,216,77,.30) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 0 28%,transparent 68%);mask:radial-gradient(circle,#000 0 28%,transparent 68%);animation:rayspin 28s linear infinite;pointer-events:none}
+@keyframes rayspin{to{transform:rotate(360deg)}}
+.res .bonus .bm.k-m{box-shadow:0 0 0 2px #FFC83D,0 4px 0 rgba(217,154,0,.35)}
+.bdp .bdbig .bi{box-shadow:0 0 0 4px rgba(255,200,61,.35),0 0 18px rgba(255,200,61,.45)}
+.wk .wd i.t{font-weight:900}
+.bdn .wkbar{background:#EADFF8;box-shadow:inset 0 2px 0 rgba(59,42,90,.12)}
+@media (prefers-reduced-motion:reduce){.res .stars::before{animation:none}}
 </style>
 
 <div class="wrap" id="app">
@@ -1132,7 +1143,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="fbrow" style="justify-content:center"><button class="btn alt" id="wAdd">＋ 新增小朋友</button></div>
     <div class="panel" id="wRest"><button class="btn alt sm" id="wRestBtn"><i data-i="link"></i>有舊紀錄？用存檔碼找回</button>
       <div id="wRestBox" hidden><p class="muted">存檔碼要完整：開頭是 ZZ2: 或 ZZ1:，結尾是 |END|。</p><textarea class="ta" id="wRestT" placeholder="把存檔碼貼在這裡" aria-label="存檔碼"></textarea><div class="fbrow"><button class="btn sm" id="wRestGo">找回進度</button></div><div class="hint" id="wRestM"></div></div></div>
-    <p class="ver">說說島 v1.25.58</p>
+    <p class="ver">說說島 v1.25.59</p>
   </section>
 
   <section id="v-mii" class="wrap" hidden>
@@ -1162,7 +1173,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="wk" id="wkc"></div>
     <div class="row2"><button class="btn alt sm" id="toDeck"><i data-i="book"></i><span>我的詞卡冊</span></button><button class="btn alt sm" id="toParent"><i data-i="gear"></i><span>家長區</span></button></div>
     <button class="btn alt sm" id="toSave" style="width:100%"><i data-i="save"></i><span>存檔碼（備份／找回）</span></button>
-    <p class="ver">說說島 v1.25.58</p>
+    <p class="ver">說說島 v1.25.59</p>
   </section>
 
   <!-- 選擇題 -->
@@ -1327,7 +1338,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">好友團</h2></div>
     <button class="islbtn" id="toIslG"><i data-i="island"></i><span>我的島</span></button>
     <div id="grpBody"></div>
-    <p class="ver">說說島 v1.25.58</p>
+    <p class="ver">說說島 v1.25.59</p>
   </section>
   <section id="v-parent" class="wrap" hidden>
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">家長區</h2></div>
@@ -1383,7 +1394,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
       <p class="muted">資料只存在這支手機（這個瀏覽器）裡，每位小朋友各一份，不會互相影響。換手機或清除瀏覽器資料就會不見。</p></div>
   
     </div>
-    <p class="ver">說說島 v1.25.58</p>
+    <p class="ver">說說島 v1.25.59</p>
   </section>
 </div>
 
@@ -3691,7 +3702,7 @@ const nbk=t=>(String(t).match(/[^，。！？、：；]+[，。！？、：；]?
 const nBadge=()=>Object.keys(S.badges||{}).length;
 function bdgTile(x){const h=bdgHi(x),on=h>=0;return `<button class="bt ${on?'on':'off'}" data-bs="${x.id}" style="--tc:${on?TCOL[h]:'#cfc6e6'}"><span class="bi">${bdgIco(x)}</span><b>${x.n}</b><i>${on?TN[h]:'還沒拿到'}</i><span class="pip">${x.tiers.map((t,k)=>`<u class="${k<=h?'on':''}"></u>`).join('')}</span></button>`}
 function bdgPop(id){const x=SER_BY[id];if(!x)return;const h=bdgHi(x),cur=x.cur(),nx=h+1<x.tiers.length?h+1:-1,o=document.createElement('div');o.className='prpop';
-  const rows=x.tiers.map((t,i)=>{const d=(S.badges||{})[bkey(x,i)];return `<div class="bdr ${d?'on':''}" style="--tc:${TCOL[i]}"><i></i><b>${TN[i]}</b><span>${eh(x.how(t))}</span><em>${d?'✓':''}</em></div>`}).join('');
+  const rows=x.tiers.map((t,i)=>{const d=(S.badges||{})[bkey(x,i)];return `<div class="bdr ${d?'on':''}" style="--tc:${TCOL[i]}"><i></i><b>${TN[i]}</b><span>${eh(x.how(t))}</span><em>${d?ic('check'):''}</em></div>`}).join('');
   const nxt=nx>=0?`<div class="bdn"><b>下一階：${TN[nx]}</b><div class="wkbar"><span style="width:${Math.round(100*Math.min(cur,x.tiers[nx])/x.tiers[nx])}%"></span></div><small>${Math.min(cur,x.tiers[nx])} / ${x.tiers[nx]}　獎勵 +${TRW[nx]} 顆星</small></div>`:'<p>已經拿到最高階了，太厲害了！</p>';
   o.innerHTML=`<div class="prc bdp"><div class="bdbig" style="--tc:${h>=0?TCOL[h]:'#cfc6e6'}"><span class="bi">${bdgIco(x)}</span></div><b>${x.n}</b><p>${h>=0?TN[h]+'：'+nbk(eh(x.how(x.tiers[h]))):'還沒拿到，加油！'}</p><div class="bdl">${rows}</div>${nxt}<button class="btn alt" data-x="1">關閉</button><small class="muted">到朋友的島，可以寄「我拿到徽章了」的明信片。</small></div>`;
   o.onclick=e=>{if(e.target===o||e.target.closest('[data-x]'))o.remove()};document.body.appendChild(o)}
@@ -3702,7 +3713,7 @@ function renderWeek(){
   const t=today(),days=wkDays(),done=wkDone(),got=S.wkClaim===wkKey(),W='一二三四五六日';
   $('#wkc').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>本週挑戰</b><small>${got?nbk('寶箱已打開，')+nbk('拿了 '+WK_STARS+' 顆星')+ic('star'):nbk('本週完成「今日任務」'+WK_NEED+' 天，')+nbk('開寶箱 +'+WK_STARS+' 顆星')}</small></div><span class="chest">${ic(got?'gift':'box')}</span></div>
   <div class="wkrow"><div class="wkbar" role="progressbar" aria-valuemin="0" aria-valuemax="${WK_NEED}" aria-valuenow="${Math.min(done,WK_NEED)}"><span style="width:${Math.round(100*Math.min(done,WK_NEED)/WK_NEED)}%"></span></div><em class="wkn">${Math.min(done,WK_NEED)}/${WK_NEED} 天</em></div>
-  <div class="wd">${days.map((d,i)=>`<i class="${(S.bd||{})[d]?'on':''}${d===t?' t':''}">${(S.bd||{})[d]?ic('star'):W[i]}</i>`).join('')}</div>
+  <div class="wd">${days.map((d,i)=>`<i class="${(S.bd||{})[d]?'on':''}${d===t?' t':''}" title="週${W[i]}${d===t?'（今天）':''}${(S.bd||{})[d]?'，已完成':''}">${(S.bd||{})[d]?ic('star'):W[i]}</i>`).join('')}</div>
   <div class="bdh"><b>徽章</b><em>${nBadge()}/${BTOT}</em></div>
   <div class="ttlrow"><span>稱號：<b>${eh(ttlNow()||'還沒有')}</b></span><button class="btn alt sm" data-ttl="1">換稱號</button></div>
   <div class="bgw">${SER.filter(x=>x.g==='一般').map(bdgTile).join('')}</div>
