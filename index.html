@@ -1123,6 +1123,12 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 .icard.rr3,.dx.rr3{position:relative;box-shadow:0 0 0 3px rgba(255,200,61,.55),0 0 14px 2px rgba(255,200,61,.65);animation:rrpulse 2.4s ease-in-out infinite}
 @keyframes rrpulse{50%{box-shadow:0 0 0 4px rgba(255,200,61,.8),0 0 20px 5px rgba(255,200,61,.9)}}
 @media (prefers-reduced-motion:reduce){.icard.rr3,.dx.rr3{animation:none}}
+/* v1.25.64 主題5：①所有「回首頁」✕ 改內嵌 SVG（.ibtn .sv 置中、深色用淺紫）②好友團明信片「我已得到徽章」🏅 改 SVG 並與 emoji 同大 ③明信片圖示不縮、文字可換行 */
+.bar2 .ibtn,.islTop .ibtn{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.bar2 .ibtn .sv,.islTop .ibtn .sv{width:20px;height:20px;color:#3B2A5A}
+:root[data-theme="dark"] .bar2 .ibtn .sv,:root[data-theme="dark"] .islTop .ibtn .sv{color:#E7DAFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bar2 .ibtn .sv,:root:not([data-theme="light"]) .islTop .ibtn .sv{color:#E7DAFF}}
+.pcd span{flex:none;display:inline-flex;align-items:center}.pcd span .sv{width:34px;height:34px}
 </style>
 
 <div class="wrap" id="app">
@@ -1152,7 +1158,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="fbrow" style="justify-content:center"><button class="btn alt" id="wAdd">＋ 新增小朋友</button></div>
     <div class="panel" id="wRest"><button class="btn alt sm" id="wRestBtn"><i data-i="link"></i>有舊紀錄？用存檔碼找回</button>
       <div id="wRestBox" hidden><p class="muted">存檔碼要完整：開頭是 ZZ2: 或 ZZ1:，結尾是 |END|。</p><textarea class="ta" id="wRestT" placeholder="把存檔碼貼在這裡" aria-label="存檔碼"></textarea><div class="fbrow"><button class="btn sm" id="wRestGo">找回進度</button></div><div class="hint" id="wRestM"></div></div></div>
-    <p class="ver">說說島 v1.25.63</p>
+    <p class="ver">說說島 v1.25.64</p>
   </section>
 
   <section id="v-mii" class="wrap" hidden>
@@ -1182,12 +1188,12 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="wk" id="wkc"></div>
     <div class="row2"><button class="btn alt sm" id="toDeck"><i data-i="book"></i><span>我的詞卡冊</span></button><button class="btn alt sm" id="toParent"><i data-i="gear"></i><span>家長區</span></button></div>
     <button class="btn alt sm" id="toSave" style="width:100%"><i data-i="save"></i><span>存檔碼（備份／找回）</span></button>
-    <p class="ver">說說島 v1.25.63</p>
+    <p class="ver">說說島 v1.25.64</p>
   </section>
 
   <!-- 選擇題 -->
   <section id="v-quiz" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="qprog"></i></div><span class="pill" id="qcount" style="font-size:18px">1/6</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="qprog"></i></div><span class="pill" id="qcount" style="font-size:18px">1/6</span></div>
     <div class="qcard">
       <div class="tagrow"><span class="tag" id="qtag">量詞</span><span class="tag sub" id="qsub" hidden></span></div>
       <div class="qe" id="qemoji"></div>
@@ -1207,7 +1213,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 擴句 -->
   <section id="v-build" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="bprog"></i></div><span class="pill" id="bcount" style="font-size:18px">1/3</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="bprog"></i></div><span class="pill" id="bcount" style="font-size:18px">1/3</span></div>
     <div class="qcard">
       <span class="tag">短文小偵探</span>
       <div class="qe" id="bemoji"></div>
@@ -1230,7 +1236,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 看圖說話 -->
   <section id="v-talk" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="tprog"></i></div><span class="pill" id="tcount" style="font-size:18px">1/2</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="tprog"></i></div><span class="pill" id="tcount" style="font-size:18px">1/2</span></div>
     <div class="qcard">
       <span class="tag" id="ttag">看圖說話</span>
       <div class="pic" id="tpic"></div>
@@ -1251,7 +1257,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 因果配對 -->
   <section id="v-match" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="mprog"></i></div><span class="pill" id="mcount" style="font-size:18px">1/2</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="mprog"></i></div><span class="pill" id="mcount" style="font-size:18px">1/2</span></div>
     <div class="qcard">
       <span class="tag">因果配對</span>
       <div class="ask" style="font-size:22px">先點「因為」，再點對應的「所以」</div>
@@ -1263,7 +1269,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 填入配對（量詞、動詞、形容詞） -->
   <section id="v-fill" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="fprog"></i></div><span class="pill" id="fcount" style="font-size:18px">1/2</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="fprog"></i></div><span class="pill" id="fcount" style="font-size:18px">1/2</span></div>
     <div class="qcard">
       <span class="tag" id="ftag">量詞</span>
       <div class="ask" style="font-size:22px">點一個字，再點空格</div>
@@ -1276,7 +1282,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 造句（中年級：詞塊排句子、對稱句；高年級：自己造句） -->
   <section id="v-sj" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="sjprog"></i></div><span class="pill" id="sjcount" style="font-size:18px">1/5</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="sjprog"></i></div><span class="pill" id="sjcount" style="font-size:18px">1/5</span></div>
     <div class="qcard">
       <span class="tag">造句</span>
       <div class="qe" id="sjemoji"></div>
@@ -1304,7 +1310,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 注音拼音 -->
   <section id="v-zy" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="track"><i id="zprog"></i></div><span class="pill" id="zcount" style="font-size:18px">1/6</span></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="track"><i id="zprog"></i></div><span class="pill" id="zcount" style="font-size:18px">1/6</span></div>
     <div class="qcard">
       <div class="tagrow"><span class="tag" id="ztag">注音拼音</span><span class="tag sub" id="zsub" hidden></span></div>
       <button class="zq" id="zq" aria-label="點一下聽題目"><span class="ze" id="zemoji"></span><b id="zchar"></b><span><small id="zword"></small></span><span class="zsp" data-ic="spk"></span></button>
@@ -1318,7 +1324,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 
   <!-- 詞卡冊 -->
   <section id="v-deck" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">我的詞卡冊</h2></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">我的詞卡冊</h2></div>
     <p class="muted">同一題連續答對 2 次，就會收進來。點一下可以聽。</p>
     <div id="deckBody" class="wrap" style="gap:14px"></div>
   </section>
@@ -1337,20 +1343,20 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
   <!-- 家長區 -->
   <section id="v-isl" hidden>
     <div id="islHost"></div>
-    <div class="islTop"><button class="ibtn" data-home aria-label="回首頁">✕</button><div class="pill" id="islCoin"></div><button class="ibtn" id="islTime" aria-label="日夜"></button></div>
+    <div class="islTop"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><div class="pill" id="islCoin"></div><button class="ibtn" id="islTime" aria-label="日夜"></button></div>
     <button class="ibtn goalfab" id="islGoal" aria-label="解鎖目標"></button>
     <div class="islHint" id="islHint" hidden></div>
     <div class="islBar" id="islBar"></div>
     <div class="sheet" id="islSheet" hidden></div>
   </section>
   <section id="v-grp" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">好友團</h2></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">好友團</h2></div>
     <button class="islbtn" id="toIslG"><i data-i="island"></i><span>我的島</span></button>
     <div id="grpBody"></div>
-    <p class="ver">說說島 v1.25.63</p>
+    <p class="ver">說說島 v1.25.64</p>
   </section>
   <section id="v-parent" class="wrap" hidden>
-    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁">✕</button><h2 style="font-size:26px">家長區</h2></div>
+    <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">家長區</h2></div>
     <div class="panel" id="pgate"><h3>家長確認</h3><p class="muted" id="pgq"></p><input class="ta" id="pgin" inputmode="numeric" style="min-height:0;height:56px" maxlength="3" aria-label="答案"><div class="fbrow"><button class="btn sm" id="pgok">進入</button></div><p class="muted" id="pgmsg"></p></div>
     <div id="pbody" hidden>
     <div class="panel"><h3><span class="ht" data-ic="gift">獎勵島幣</span></h3><p class="muted" id="prwho"></p>
@@ -1403,7 +1409,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
       <p class="muted">資料只存在這支手機（這個瀏覽器）裡，每位小朋友各一份，不會互相影響。換手機或清除瀏覽器資料就會不見。</p></div>
   
     </div>
-    <p class="ver">說說島 v1.25.63</p>
+    <p class="ver">說說島 v1.25.64</p>
   </section>
 </div>
 
@@ -3862,7 +3868,7 @@ async function renderGrp(){
     S.sent=S.sent||{};
   const rows=mem.map((m,i)=>{const me=m._id===S.grp.mid;
     return`<div class="lb${me?' me':''}"><span class="rk${i<3?' r'+i:''}">${i+1}</span><span class="av">${avh(m.av)}</span><div class="nm"><b>${eh(me?S.grp.nick:m.nick)}${me?'（我）':''}</b><small><span>${ic('flame')}${m.st}天</span> <span class="sp${m.done?' ok':''}">${m.done?ic('check')+'今日完成':(m.tt>0?'今日 '+m.tn+'/'+m.tt:'今日未開始')}</span></small></div><span class="ws">${ic('star')}${m.ws}</span>${me?'':`<div class="ch"><button class="btn sm vbtn" data-visit="${eh(m._id)}">${ic(placed('fac_airport')?'island':'lock')}<span>${placed('fac_airport')?'飛去參觀':'參觀島'}</span></button><button class="ibtn cb" data-ch="👏" data-to="${eh(m._id)}" ${S.sent[t+m._id+'👏']?'disabled':''} aria-label="送鼓掌">${ic('clap')}</button><button class="ibtn cb" data-ch="🔥" data-to="${eh(m._id)}" ${S.sent[t+m._id+'🔥']?'disabled':''} aria-label="送加油">${ic('flame')}</button></div>`}</div>`}).join('');
-  const rc={},pcs=[];d.ch.forEach(c=>{if((c.k||'').indexOf('pcb')===0){const f=bdgFind(c.k.slice(3));if(f)pcs.push({e:'🏅',t:'我已經得到「'+f.s.n+' '+TN[f.i]+'」徽章了！你也快跟上吧！',fn:c.fn})}else if((c.k||'').indexOf('pc')===0){const x=PC[+c.k.slice(2)];if(x)pcs.push({e:x.e,t:x.t,fn:c.fn})}else rc[c.k]=(rc[c.k]||0)+1});
+  const rc={},pcs=[];d.ch.forEach(c=>{if((c.k||'').indexOf('pcb')===0){const f=bdgFind(c.k.slice(3));if(f)pcs.push({e:ic('medal'),t:'我已經得到「'+f.s.n+' '+TN[f.i]+'」徽章了！你也快跟上吧！',fn:c.fn})}else if((c.k||'').indexOf('pc')===0){const x=PC[+c.k.slice(2)];if(x)pcs.push({e:x.e,t:x.t,fn:c.fn})}else rc[c.k]=(rc[c.k]||0)+1});
   const got=Object.keys(rc).map(k=>(k==='👏'?ic('clap'):k==='🔥'?ic('flame'):eh(k))+'×'+rc[k]).join('　');
   const gfs=gfOpen(d.gf);GRP_GF=gfs.length;
   S.cheerSeen=d.ch.length;save();
