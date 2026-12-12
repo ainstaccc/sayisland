@@ -483,12 +483,42 @@ B.sp_saturnmini=()=>{const g=new T.Group();
  g.userData.anim=t=>{pl.position.y=.56+Math.sin(t*1.4)*.04;tilt.rotation.y=t*.5;r1.rotation.z=t*.9;r2.rotation.z=-t*.6;rm.emissiveIntensity=.3+Math.sin(t*2)*.12;
   mo.position.set(Math.cos(t*1.5)*.55,.56+Math.sin(t*1.5)*.12+Math.sin(t*.8)*.04,Math.sin(t*1.5)*.55);
   sg.children.forEach((d,i)=>{const a=t*.9+i*1.257;d.position.set(Math.cos(a)*.52,.56+Math.sin(a*1.5+t)*.15,Math.sin(a)*.52);d.rotation.set(t*2,t*3,0)});sp.forEach((m,i)=>{m.emissiveIntensity=.7+Math.max(0,Math.sin(t*3+i*1.5))*1.0});ring.material.opacity=.15+Math.sin(t*2)*.05};return g};
+B.sp_uranustilt=()=>{const g=new T.Group();
+ g.add(cyl(.36,.4,.05,'#3A8A8F',0,.025,0,14));
+ const pl=new T.Group();pl.position.y=.56;
+ const tilt=new T.Group();tilt.rotation.z=Math.PI/2*.98;pl.add(tilt);
+ const bm=new T.MeshStandardMaterial({color:'#7FE0E0',emissive:'#4FC4CC',emissiveIntensity:.25,roughness:.55});
+ tilt.add(new T.Mesh(new T.SphereGeometry(.2,20,16),bm));
+ [[.1,'#9AEFEA',.014],[-.08,'#5CC8D0',.014]].forEach(b=>{const r=Math.sqrt(.2*.2-b[0]*b[0]),t=mesh(new T.TorusGeometry(r+.003,b[2],6,24),b[1],0,b[0],0);t.rotation.x=Math.PI/2;tilt.add(t)});
+ const rm=new T.MeshStandardMaterial({color:'#BFF4F0',emissive:'#8FE8E4',emissiveIntensity:.35,roughness:.4,side:T.DoubleSide,flatShading:true});
+ const rg=new T.Group();rg.rotation.x=0;pl.add(rg);
+ const r1=new T.Mesh(new T.RingGeometry(.27,.33,40),rm);rg.add(r1);
+ const r2=new T.Mesh(new T.RingGeometry(.36,.4,40),new T.MeshStandardMaterial({color:'#6FD0D6',emissive:'#4FC4CC',emissiveIntensity:.25,roughness:.5,side:T.DoubleSide}));rg.add(r2);
+ [-1,1].forEach(d=>{tilt.add(sph(.03,'#3B2A5A',d*.07,.03,.185,1,1.2,.5),sph(.01,'#FFFFFF',d*.063,.043,.2),sph(.03,'#FFB0B8',d*.13,-.02,.165,1,.7,.5))});
+ const sm=mesh(new T.TorusGeometry(.036,.008,5,10,3.1),'#B0614B',0,-.02,.195);sm.rotation.z=3.14;tilt.add(sm);
+ g.add(pl);
+ const sp=[],sg=new T.Group();for(let i=0;i<5;i++){const m=EM('#CFFFFA',1.3),d=ico(.02,m,0,0,0,0);sp.push(m);sg.add(d)}g.add(sg);
+ const ring=new T.Mesh(new T.CylinderGeometry(.4,.4,.01,18),new T.MeshBasicMaterial({color:'#8FE8E4',transparent:true,opacity:.18,depthWrite:false}));ring.position.y=.012;ring.castShadow=false;g.add(ring);
+ g.userData.anim=t=>{pl.position.y=.56+Math.sin(t*1.3)*.04;pl.rotation.y=t*.5;tilt.rotation.x=t*.9;rg.rotation.z=Math.sin(t*.6)*.06;rm.emissiveIntensity=.35+Math.sin(t*2)*.12;bm.emissiveIntensity=.25+Math.sin(t*1.7)*.08;
+  sg.children.forEach((d,i)=>{const a=t*.8+i*1.257;d.position.set(Math.cos(a)*.5,.56+Math.sin(a*1.5+t)*.18,Math.sin(a)*.5);d.rotation.set(t*2,t*3,0)});sp.forEach((m,i)=>{m.emissiveIntensity=.7+Math.max(0,Math.sin(t*3+i*1.5))*1.0});ring.material.opacity=.15+Math.sin(t*2)*.05};return g};
+B.sp_neptuneice=()=>{const g=new T.Group();
+ g.add(cyl(.36,.4,.05,'#2A4A8A',0,.025,0,14));
+ const ic=new T.Group(),ms=[],mk=(r,x,y,z,c,e,sc)=>{const m=EM(c,e);ms.push(m);const b=ico(r,m,x,y,z,0);b.scale.set(1,sc||1.7,1);ic.add(b);return b};
+ mk(.16,0,.42,0,'#5B8CFF',.55,2.1);mk(.1,.17,.28,.06,'#7FA8FF',.5,1.6);mk(.09,-.16,.26,-.04,'#4A74E0',.5,1.5);mk(.07,.05,.24,-.17,'#9CC0FF',.55,1.4);mk(.06,-.06,.22,.16,'#A8CCFF',.55,1.3);
+ [-1,1].forEach(d=>{ic.add(sph(.028,'#1B1B3A',d*.06,.44,.14,1,1.2,.5),sph(.009,'#FFFFFF',d*.054,.452,.155),sph(.03,'#FFB0C8',d*.11,.4,.12,1,.7,.5))});
+ const sm=mesh(new T.TorusGeometry(.034,.008,5,10,3.1),'#B0614B',0,.4,.15);sm.rotation.z=3.14;ic.add(sm);
+ g.add(ic);
+ const ds=[],dg=new T.Group();for(let i=0;i<8;i++){const m=EM('#CFE4FF',1.3),d=ico(.022,m,0,0,0,0);ds.push(m);dg.add(d)}g.add(dg);
+ const gl=new T.Mesh(new T.CylinderGeometry(.4,.4,.01,18),new T.MeshBasicMaterial({color:'#7FA8FF',transparent:true,opacity:.2,depthWrite:false}));gl.position.y=.012;gl.castShadow=false;g.add(gl);
+ g.userData.anim=t=>{ic.position.y=Math.sin(t*1.2)*.025;ic.rotation.y=Math.sin(t*.5)*.4;ms.forEach((m,i)=>{m.emissiveIntensity=.45+Math.max(0,Math.sin(t*2+i*1.1))*.5});
+  dg.children.forEach((d,i)=>{const p=((t*.4+i*.125)%1),a=i*.785+i*.9;d.position.set(Math.cos(a)*(.22+(i%3)*.08),.95-p*.9,Math.sin(a)*(.22+(i%3)*.08));d.scale.setScalar(Math.sin(p*3.1416)*1.3+.05);d.rotation.set(t*2+i,t*3,0)});ds.forEach((m,i)=>{m.emissiveIntensity=.8+Math.max(0,Math.sin(t*3+i))*1.0});gl.material.opacity=.17+Math.sin(t*2)*.05};return g};
 CAT.push({id:'fac_airport',n:'機場',c:'交通',p:0,e:'✈️',s:2,np:1},{id:'fac_pier',n:'郵輪碼頭',c:'交通',p:0,e:'🚢',np:1},{id:'fac_rocket',n:'火箭發射台',c:'交通',p:0,e:'🚀',np:1},
  {id:'sp_crystal',n:'紫水晶',c:'神祕',p:0,r:2,e:'💎',np:1},{id:'sp_meteor',n:'隕石',c:'神祕',p:0,r:2,e:'☄️',np:1},{id:'sp_glowtree',n:'發光樹',c:'神祕',p:0,r:2,e:'🌳',np:1},
  {id:'sp_moon',n:'小月亮',c:'神祕',p:0,r:3,e:'🌙',np:1},{id:'sp_ufo',n:'飛碟',c:'神祕',p:0,r:3,e:'🛸',np:1},{id:'sp_alien',n:'外星朋友',c:'神祕',p:0,r:3,e:'👽',np:1,ch:1},
  {id:'sp_moonrabbit',n:'月兔',c:'神祕',p:0,r:3,e:'🐇',np:1},{id:'sp_ironcore',n:'鐵核礦石',c:'神祕',p:0,r:3,e:'🪨',np:1},{id:'sp_sulfurcloud',n:'硫磺雲',c:'神祕',p:0,r:3,e:'☁️',np:1},
  {id:'sp_marsrover',n:'火星漫遊車',c:'神祕',p:0,r:3,e:'🔴',np:1},
- {id:'sp_jupiterstorm',n:'木星風暴球',c:'神祕',p:0,r:3,e:'🟤',np:1},{id:'sp_saturnmini',n:'迷你土星',c:'神祕',p:0,r:3,e:'🪐',np:1});
+ {id:'sp_jupiterstorm',n:'木星風暴球',c:'神祕',p:0,r:3,e:'🟤',np:1},{id:'sp_saturnmini',n:'迷你土星',c:'神祕',p:0,r:3,e:'🪐',np:1},
+ {id:'sp_uranustilt',n:'天王星',c:'神祕',p:0,r:3,e:'🔵',np:1},{id:'sp_neptuneice',n:'海王星冰晶',c:'神祕',p:0,r:3,e:'🧊',np:1});
 
 /* ---------- v1.11 捏臉角色「我」（造型讀 window.__MII）---------- */
 /* 捏臉的臉（眼、眉、嘴、腮紅、臉飾）：index.html 把 SVG 字串放在 window.__MII_FACE，這裡轉成貼圖，貼在小人頭前面（圓柱弧面，跟著身體轉） */
