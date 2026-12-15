@@ -1181,6 +1181,17 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 :root:not([data-theme="light"]) .opt{box-shadow:0 6px 0 rgba(0,0,0,.42),inset 0 3px 0 rgba(255,255,255,.1)}
 :root:not([data-theme="light"]) .tag.sub{box-shadow:inset 0 0 0 2px #5B44A0,inset 0 3px 0 rgba(255,255,255,.08)}
 :root:not([data-theme="light"]) .pill,:root:not([data-theme="light"]) .ibtn{box-shadow:0 3px 0 rgba(0,0,0,.42),inset 0 2px 0 rgba(255,255,255,.1)}}
+/* v1.25.75 主題0 首頁與地圖：①.grpbtn 補上緣高光＋按壓過渡＋focus 外框（與 .islbtn 一致） ②已完成關卡 .node.ok .orb 加綠色外環 ③.node .new「新」徽章輕微擺動 ④.seg 年級按鈕未選取按壓縮放 ⑤.node b 關卡名牌上緣高光＋底緣 */
+.grpbtn{position:relative;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.grpbtn::before{content:"";position:absolute;left:18px;right:18px;top:6px;height:12px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none}
+.grpbtn:focus-visible{outline:4px solid #7A4DFF;outline-offset:3px}
+.node.ok .orb{box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#6a3aa0),0 0 0 5px rgba(47,178,124,.45),0 14px 18px -6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 -6px 0 rgba(0,0,0,.08)}
+.node .new{animation:newWig 2.6s ease-in-out infinite}
+@keyframes newWig{0%,80%,100%{transform:rotate(-10deg)}86%{transform:rotate(-4deg) scale(1.08)}93%{transform:rotate(-14deg)}}
+.seg button[aria-pressed="false"]{transition:transform .12s}
+.seg button[aria-pressed="false"]:active{transform:scale(.94)}
+.node b{box-shadow:0 3px 0 rgba(150,80,190,.2),inset 0 2px 0 rgba(255,255,255,.95)}
+@media (prefers-reduced-motion:reduce){.node .new{animation:none}.grpbtn,.seg button[aria-pressed="false"]{transition:none}}
 </style>
 
 <div class="wrap" id="app">
@@ -1210,7 +1221,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="fbrow" style="justify-content:center"><button class="btn alt" id="wAdd">＋ 新增小朋友</button></div>
     <div class="panel" id="wRest"><button class="btn alt sm" id="wRestBtn"><i data-i="link"></i>有舊紀錄？用存檔碼找回</button>
       <div id="wRestBox" hidden><p class="muted">存檔碼要完整：開頭是 ZZ2: 或 ZZ1:，結尾是 |END|。</p><textarea class="ta" id="wRestT" placeholder="把存檔碼貼在這裡" aria-label="存檔碼"></textarea><div class="fbrow"><button class="btn sm" id="wRestGo">找回進度</button></div><div class="hint" id="wRestM"></div></div></div>
-    <p class="ver">說說島 v1.25.74</p>
+    <p class="ver">說說島 v1.25.75</p>
   </section>
 
   <section id="v-mii" class="wrap" hidden>
@@ -1240,7 +1251,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="wk" id="wkc"></div>
     <div class="row2"><button class="btn alt sm" id="toDeck"><i data-i="book"></i><span>我的詞卡冊</span></button><button class="btn alt sm" id="toParent"><i data-i="gear"></i><span>家長區</span></button></div>
     <button class="btn alt sm" id="toSave" style="width:100%"><i data-i="save"></i><span>存檔碼（備份／找回）</span></button>
-    <p class="ver">說說島 v1.25.74</p>
+    <p class="ver">說說島 v1.25.75</p>
   </section>
 
   <!-- 選擇題 -->
@@ -1405,7 +1416,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">好友團</h2></div>
     <button class="islbtn" id="toIslG"><i data-i="island"></i><span>我的島</span></button>
     <div id="grpBody"></div>
-    <p class="ver">說說島 v1.25.74</p>
+    <p class="ver">說說島 v1.25.75</p>
   </section>
   <section id="v-parent" class="wrap" hidden>
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">家長區</h2></div>
@@ -1461,7 +1472,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
       <p class="muted">資料只存在這支手機（這個瀏覽器）裡，每位小朋友各一份，不會互相影響。換手機或清除瀏覽器資料就會不見。</p></div>
   
     </div>
-    <p class="ver">說說島 v1.25.74</p>
+    <p class="ver">說說島 v1.25.75</p>
   </section>
 </div>
 
