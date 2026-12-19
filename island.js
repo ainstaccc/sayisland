@@ -512,13 +512,32 @@ B.sp_neptuneice=()=>{const g=new T.Group();
  const gl=new T.Mesh(new T.CylinderGeometry(.4,.4,.01,18),new T.MeshBasicMaterial({color:'#7FA8FF',transparent:true,opacity:.2,depthWrite:false}));gl.position.y=.012;gl.castShadow=false;g.add(gl);
  g.userData.anim=t=>{ic.position.y=Math.sin(t*1.2)*.025;ic.rotation.y=Math.sin(t*.5)*.4;ms.forEach((m,i)=>{m.emissiveIntensity=.45+Math.max(0,Math.sin(t*2+i*1.1))*.5});
   dg.children.forEach((d,i)=>{const p=((t*.4+i*.125)%1),a=i*.785+i*.9;d.position.set(Math.cos(a)*(.22+(i%3)*.08),.95-p*.9,Math.sin(a)*(.22+(i%3)*.08));d.scale.setScalar(Math.sin(p*3.1416)*1.3+.05);d.rotation.set(t*2+i,t*3,0)});ds.forEach((m,i)=>{m.emissiveIntensity=.8+Math.max(0,Math.sin(t*3+i))*1.0});gl.material.opacity=.17+Math.sin(t*2)*.05};return g};
+B.sp_ceres=()=>{const g=new T.Group();
+ g.add(cyl(.36,.4,.05,'#6A6470',0,.025,0,14));
+ const pl=new T.Group();pl.position.y=.5;
+ const bm=new T.MeshStandardMaterial({color:'#B9B2AC',emissive:'#8E8892',emissiveIntensity:.18,roughness:.8,flatShading:true});
+ const body=new T.Mesh(new T.IcosahedronGeometry(.22,1),bm);body.scale.set(1.08,.94,1);body.castShadow=true;pl.add(body);
+ [[.1,.12,.17,.06],[-.13,-.04,.16,.05],[.06,-.13,.18,.045]].forEach(c=>{const k=sph(c[3],'#8A8490',c[0],c[1],c[2],1,1,.45);pl.add(k)});
+ const sp=new T.MeshStandardMaterial({color:'#FFFFFF',emissive:'#DFF4FF',emissiveIntensity:.5,roughness:.4,flatShading:true});
+ const spot=new T.Mesh(new T.IcosahedronGeometry(.045,0),sp);spot.position.set(-.06,.1,.2);spot.scale.set(1,1,.5);pl.add(spot);
+ [-1,1].forEach(d=>{pl.add(sph(.03,'#3B2A5A',d*.08,.03,.2,1,1.2,.5),sph(.01,'#FFFFFF',d*.072,.043,.215),sph(.032,'#FFB0B8',d*.15,-.02,.18,1,.7,.5))});
+ const sm=mesh(new T.TorusGeometry(.04,.009,5,10,3.1),'#B0614B',0,-.02,.21);sm.rotation.z=3.14;pl.add(sm);
+ g.add(pl);
+ const rk=[],rg=new T.Group(),rc=['#9C958F','#B9B2AC','#7E7882','#A8A097'];
+ for(let i=0;i<9;i++){const m=new T.Mesh(new T.IcosahedronGeometry(.03+(i%3)*.012,0),new T.MeshStandardMaterial({color:rc[i%4],roughness:.9,flatShading:true}));m.castShadow=true;rk.push(m);rg.add(m)}g.add(rg);
+ const gm=[],gg=new T.Group();for(let i=0;i<4;i++){const m=EM('#DFF4FF',1.3),d=ico(.02,m,0,0,0,0);gm.push(m);gg.add(d)}g.add(gg);
+ const ring=new T.Mesh(new T.CylinderGeometry(.4,.4,.01,18),new T.MeshBasicMaterial({color:'#CFC8E0',transparent:true,opacity:.18,depthWrite:false}));ring.position.y=.012;ring.castShadow=false;g.add(ring);
+ g.userData.anim=t=>{pl.position.y=.5+Math.sin(t*1.3)*.035;pl.rotation.y=t*.4;pl.rotation.z=Math.sin(t*.8)*.05;sp.emissiveIntensity=.4+Math.sin(t*2.4)*.25;
+  rk.forEach((m,i)=>{const a=t*(.6+(i%3)*.12)+i*.698,R=.42+(i%3)*.05;m.position.set(Math.cos(a)*R,.5+Math.sin(a*2+i)*.05+Math.sin(t+i)*.02,Math.sin(a)*R);m.rotation.set(t*1.5+i,t*2+i*.7,0)});
+  gg.children.forEach((d,i)=>{const a=-t*1.1+i*1.571;d.position.set(Math.cos(a)*.6,.5+Math.sin(t*2+i*1.7)*.12,Math.sin(a)*.6);d.rotation.set(t*2,t*3,0)});gm.forEach((m,i)=>{m.emissiveIntensity=.7+Math.max(0,Math.sin(t*3+i*1.5))*1.0});ring.material.opacity=.15+Math.sin(t*2)*.05};return g};
 CAT.push({id:'fac_airport',n:'機場',c:'交通',p:0,e:'✈️',s:2,np:1},{id:'fac_pier',n:'郵輪碼頭',c:'交通',p:0,e:'🚢',np:1},{id:'fac_rocket',n:'火箭發射台',c:'交通',p:0,e:'🚀',np:1},
  {id:'sp_crystal',n:'紫水晶',c:'神祕',p:0,r:2,e:'💎',np:1},{id:'sp_meteor',n:'隕石',c:'神祕',p:0,r:2,e:'☄️',np:1},{id:'sp_glowtree',n:'發光樹',c:'神祕',p:0,r:2,e:'🌳',np:1},
  {id:'sp_moon',n:'小月亮',c:'神祕',p:0,r:3,e:'🌙',np:1},{id:'sp_ufo',n:'飛碟',c:'神祕',p:0,r:3,e:'🛸',np:1},{id:'sp_alien',n:'外星朋友',c:'神祕',p:0,r:3,e:'👽',np:1,ch:1},
  {id:'sp_moonrabbit',n:'月兔',c:'神祕',p:0,r:3,e:'🐇',np:1},{id:'sp_ironcore',n:'鐵核礦石',c:'神祕',p:0,r:3,e:'🪨',np:1},{id:'sp_sulfurcloud',n:'硫磺雲',c:'神祕',p:0,r:3,e:'☁️',np:1},
  {id:'sp_marsrover',n:'火星漫遊車',c:'神祕',p:0,r:3,e:'🔴',np:1},
  {id:'sp_jupiterstorm',n:'木星風暴球',c:'神祕',p:0,r:3,e:'🟤',np:1},{id:'sp_saturnmini',n:'迷你土星',c:'神祕',p:0,r:3,e:'🪐',np:1},
- {id:'sp_uranustilt',n:'天王星',c:'神祕',p:0,r:3,e:'🔵',np:1},{id:'sp_neptuneice',n:'海王星冰晶',c:'神祕',p:0,r:3,e:'🧊',np:1});
+ {id:'sp_uranustilt',n:'天王星',c:'神祕',p:0,r:3,e:'🔵',np:1},{id:'sp_neptuneice',n:'海王星冰晶',c:'神祕',p:0,r:3,e:'🧊',np:1},
+ {id:'sp_ceres',n:'穀神星小石',c:'神祕',p:0,r:3,e:'🌑',np:1});
 
 /* ---------- v1.11 捏臉角色「我」（造型讀 window.__MII）---------- */
 /* 捏臉的臉（眼、眉、嘴、腮紅、臉飾）：index.html 把 SVG 字串放在 window.__MII_FACE，這裡轉成貼圖，貼在小人頭前面（圓柱弧面，跟著身體轉） */
