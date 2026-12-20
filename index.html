@@ -1223,6 +1223,19 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
 :root[data-theme="dark"] .icard:not(:disabled){box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.08)}
 :root[data-theme="dark"] .coinbar{box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.1)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .icard:not(:disabled){box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.08)}:root:not([data-theme="light"]) .coinbar{box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.1)}}
+/* v1.25.81 主題5 好友團／排行榜／家長區：①第1名 .rk.r0 加金色光暈、第2/3名加內高光 ②.lb.me 自己那列左側加主色粗條 ③家長區折疊箭頭由文字▸改 CSS 畫的圓角箭頭（展開時旋轉沿用原規則）④#gCopy 複製鈕按壓回饋＋focus 外框 ⑤.icode 邀請碼框上緣高光（深色改弱高光）⑥reduced-motion 關閉新增過渡 */
+.lb .rk.r0{box-shadow:0 2px 0 rgba(0,0,0,.18),0 0 0 3px rgba(242,194,48,.45)}
+.lb .rk.r1,.lb .rk.r2{box-shadow:0 2px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.6)}
+.lbs .lb.me{box-shadow:inset 6px 0 0 var(--c1),0 3px 0 color-mix(in srgb,var(--c1) 45%,transparent)}
+#v-parent #pbody>.panel>h3::after{content:"";width:12px;height:12px;border-right:4px solid var(--ink2);border-bottom:4px solid var(--ink2);border-radius:2px;transform:rotate(-45deg);flex:none;margin-right:4px}
+#v-parent #pbody>.panel.open>h3::after{transform:rotate(45deg)}
+#gCopy{transition:transform .12s,box-shadow .12s}
+#gCopy:active{transform:translateY(3px)}
+#gCopy:focus-visible{outline:4px solid #7A4DFF;outline-offset:3px}
+.icode{box-shadow:0 3px 0 var(--c1),inset 0 3px 0 rgba(255,255,255,.5)}
+:root[data-theme="dark"] .icode{box-shadow:0 3px 0 var(--c1),inset 0 3px 0 rgba(255,255,255,.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .icode{box-shadow:0 3px 0 var(--c1),inset 0 3px 0 rgba(255,255,255,.08)}}
+@media (prefers-reduced-motion:reduce){#gCopy{transition:none}}
 </style>
 
 <div class="wrap" id="app">
@@ -1252,7 +1265,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="fbrow" style="justify-content:center"><button class="btn alt" id="wAdd">＋ 新增小朋友</button></div>
     <div class="panel" id="wRest"><button class="btn alt sm" id="wRestBtn"><i data-i="link"></i>有舊紀錄？用存檔碼找回</button>
       <div id="wRestBox" hidden><p class="muted">存檔碼要完整：開頭是 ZZ2: 或 ZZ1:，結尾是 |END|。</p><textarea class="ta" id="wRestT" placeholder="把存檔碼貼在這裡" aria-label="存檔碼"></textarea><div class="fbrow"><button class="btn sm" id="wRestGo">找回進度</button></div><div class="hint" id="wRestM"></div></div></div>
-    <p class="ver">說說島 v1.25.80</p>
+    <p class="ver">說說島 v1.25.81</p>
   </section>
 
   <section id="v-mii" class="wrap" hidden>
@@ -1282,7 +1295,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="wk" id="wkc"></div>
     <div class="row2"><button class="btn alt sm" id="toDeck"><i data-i="book"></i><span>我的詞卡冊</span></button><button class="btn alt sm" id="toParent"><i data-i="gear"></i><span>家長區</span></button></div>
     <button class="btn alt sm" id="toSave" style="width:100%"><i data-i="save"></i><span>存檔碼（備份／找回）</span></button>
-    <p class="ver">說說島 v1.25.80</p>
+    <p class="ver">說說島 v1.25.81</p>
   </section>
 
   <!-- 選擇題 -->
@@ -1447,7 +1460,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">好友團</h2></div>
     <button class="islbtn" id="toIslG"><i data-i="island"></i><span>我的島</span></button>
     <div id="grpBody"></div>
-    <p class="ver">說說島 v1.25.80</p>
+    <p class="ver">說說島 v1.25.81</p>
   </section>
   <section id="v-parent" class="wrap" hidden>
     <div class="bar2"><button class="ibtn" data-home aria-label="回首頁"><i data-i="close"></i></button><h2 style="font-size:26px">家長區</h2></div>
@@ -1503,7 +1516,7 @@ input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.85}
       <p class="muted">資料只存在這支手機（這個瀏覽器）裡，每位小朋友各一份，不會互相影響。換手機或清除瀏覽器資料就會不見。</p></div>
   
     </div>
-    <p class="ver">說說島 v1.25.80</p>
+    <p class="ver">說說島 v1.25.81</p>
   </section>
 </div>
 
